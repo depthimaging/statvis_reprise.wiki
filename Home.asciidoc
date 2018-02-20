@@ -1,4 +1,4 @@
-# Welcome to the wiki for `statvis_reprise`
+# Welcome to the wiki for statvis_reprise
 
 Welcome to the wiki page for the repository. Here you will find more details on the usage and architecture of the scripts in this repository. Contact information can be found at the bottom of this page. Thank you for your interest in this code!
 
