@@ -59,6 +59,28 @@ A global wrapper script (`main.R`) has been provided to run all the three module
   * **`floor_layout.R` - Sub-module to create prettier visualizations**: Contains functions to visualize the study site and trajectories in a prettier manner. Contains code to generate summaries of individual tracks and interactive webpages to view animated visitor trajectories
   * **`find_stops.R` - Sub-module for finding stops**: Analyzes trajectory data, find regions in space where visitors stopped and visualize them
 
+## Known Issues
+Currently, the following sources of error are known. These errors occur only for some input JSON files. The reasons have not been ascertained yet. I would be glad if these issues could be investigated and resolved by the community.
+
+In `trajectory.R`: An error is sometimes thrown when creating an object of class `Track` (defined in the package `trajectories`) from a STIDF object (defined in the package `spacetime`) near the following lines:
+----
+#Finally create an object of class Track (from trajectories) from the STIDF object created above
+track_obj = Track(stidf_obj)
+----
+The error thrown is:
+----
+Error in data.frame(distance = distance, duration = duration, speed = speed,  : 
+arguments imply differing number of rows: 1, 0 
+----
+
+Again, in `analyzetracks.R` or any of its dependencies, the following error is thrown in a few cases:
+----
+Error in `row.names<-.data.frame`(`*tmp*`, value = value) : 
+invalid 'row.names' length
+----
+
+Apart from these, there are a few warning messages that are shown but they are mostly harmless and do not interfere with the functioning. Of course, it would be useful to resolve those for future use.
+
 ## Contact
 If you have any questions or suggestions, I would love to hear them. Please contact me (Pramit Ghosh) by mailto:pramitghosh@uni-muenster.de[email].
 
